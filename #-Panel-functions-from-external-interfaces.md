@@ -6,7 +6,7 @@ Panel functions are accessible from LCD panel buttons on the system. In some cas
     * 1.1 getEnabledFunctions
     * 1.2 ExecuteFunction
 
-## II List of panel functions accessible from external interfaces
+## II What are the limited set of panel functions accessible from external interfaces?
 
     * Function 21 - Service tool initiation
     * Function 22 - Partition dump
@@ -18,25 +18,28 @@ Panel functions are accessible from LCD panel buttons on the system. In some cas
     * Function 69 - Concurrent maintenance - power on
     * Function 70 - IOP dump
 
-## III. getEnabledFunctions D-bus method
+## III. Purpose of getEnabledFunctions D-bus method
 
 getEnabledFunctions method can be used to get the list of functions that are enabled on the system and which can be executed using ExecuteFunction method.
 
-## IV. ExecuteFunction D-bus method
+## IV. Purpose of ExecuteFunction D-bus method
 
 ExecuteFunction method can be used to execute the function returned by getEnabledFunctions() method.
 
-## V. Conditions required for the panel functions(mentioned in II).
+## V. How to execute the d-bus methods using busctl command?
+
+busctl call com.ibm.PanelApp /com/ibm/panel_app com.ibm.panel getEnabledFunctions
+
+busctl call com.ibm.PanelApp /com/ibm/panel_app com.ibm.panel ExecuteFunction y <function_number>
+
+
+## VI. What are the conditions required for the limited set of panel functions(mentioned in II) to be available for use? 
 
 These are the pre-conditions required to execute the panel functions (mentioned in II), **if the call is from external interface** **(like GUI)**
 
     * Panel Function has to be enabled by PHYP
     * PHYP has to be at Runtime state
+    * IBMi OS installed and OS should be at Running state
 
-## VI. How to execute the d-bus methods using busctl?
 
-busctl call com.ibm.PanelApp /com/ibm/panel_app com.ibm.panel getEnabledFunctions
 
-busctl call com.ibm.PanelApp /com/ibm/panel_app com.ibm.panel ExecuteFunction y <function_number_returned_by_getEnabledFunctions_method_call>
-
- 
